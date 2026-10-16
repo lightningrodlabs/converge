@@ -41,13 +41,11 @@ pub fn init(_: ()) -> ExternResult<InitCallbackResult> {
             zome_info()?.name,
             FunctionName(String::from("new_activity_receiver")),
         ));
-    let functions = GrantedFunctions::Listed(functions);
-    let access = CapAccess::Unrestricted;
-    let capability_grant = CapGrantEntry {
-        functions,
-        access,
-        tag: String::from("unrestricted"),
-    };
+    let capability_grant = CapGrantEntry::new_zome_call_grant(
+        String::from("unrestricted"),
+        GrantConstraint::Unrestricted,
+        GrantedFunctions::Listed(functions),
+    );
     create_cap_grant(capability_grant)?;
     Ok(InitCallbackResult::Pass)
 }
