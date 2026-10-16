@@ -9,12 +9,12 @@
     "package": "npm run build && cd dist && bestzip ../dist.zip *"
   },
   "dependencies": {
-    "@holochain-open-dev/elements": "^0.700.0",
-    "@holochain-open-dev/profiles": "^0.701.0",
-    "@holochain-open-dev/stores": "^0.700.0",
-    "@holochain-open-dev/utils": "^0.700.0",
-    "@holochain/client": "^0.21.0",
-    "@theweave/api": "0.7.0-dev.3",
+    "@holochain-open-dev/elements": "^0.701.0",
+    "@holochain-open-dev/profiles": "^0.702.0",
+    "@holochain-open-dev/stores": "^0.701.0",
+    "@holochain-open-dev/utils": "^0.701.0",
+    "@holochain/client": "^0.21.1",
+    "@theweave/api": "^0.7.0-rc.1",
     "@material/mwc-button": "^0.27.0",
     "@material/mwc-checkbox": "^0.27.0",
     "@material/mwc-circular-progress": "^0.27.0",

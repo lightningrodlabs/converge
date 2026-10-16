@@ -29,8 +29,8 @@
     "calculate-hashes": "npm run weave -- hash-webhapp 0.4.0 workdir/converge.webhapp"
   },
   "devDependencies": {
-    "@theweave/cli": "0.16.0-dev.5",
-    "@holochain/hc-spin": "^0.700.0",
+    "@theweave/cli": "^0.16.0-rc.2",
+    "@holochain/hc-spin": "^0.700.1-rc.0",
     "concurrently": "^6.2.1",
     "js-yaml": "^4.1.0",
     "rimraf": "^3.0.2",
@@ -40,6 +40,6 @@
     "svelte-icons": "^2.1.0"
   },
   "overrides": {
-    "@holochain/client": "^0.21.0"
+    "@holochain/client": "^0.21.1"
   }
 }
