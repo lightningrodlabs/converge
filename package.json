@@ -26,7 +26,7 @@
     "weave-hash": "node scripts/weave-hash.mjs",
     "release:happ": "bash scripts/release-happ.sh",
     "release:webhapp": "APP_VER=$(node -p \"require('./ui/package.json').version\") && git tag v$APP_VER && git push origin v$APP_VER",
-    "calculate-hashes": "npm run weave -- hash-webhapp 0.4.0 workdir/converge.webhapp"
+    "calculate-hashes": "npm run weave -- hash-webhapp 0.5.0 workdir/converge.webhapp"
   },
   "devDependencies": {
     "@theweave/cli": "^0.16.0-rc.2",

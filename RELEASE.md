@@ -20,6 +20,13 @@ across. Anyone upgrading starts from an empty deliberation list, and the 0.6
 instance has to be kept installed if the old content still matters. Say so in the
 curation changelog.
 
+Converge 0.5.0 (DNA version 0.5.0) uses Holochain 0.7.1 and profiles 0.702.0.
+It is a new network again. Holochain 0.7.1 changed the capability-grant format,
+so these zomes cannot start on a 0.7.0 conductor. The 0.4.x line
+(`happ-v0.4.0`) cannot see the 0.5.0 network. Converge 0.5.0 needs Moss
+0.16.0-rc.1 or later. Deliberations from 0.4.x do not carry over, and Converge
+has no export/import. A group must upgrade together.
+
 ## Why the happ is frozen (never rebuilt)
 
 The zome wasm embeds the builder's absolute paths (`~/.cargo/...` and source
