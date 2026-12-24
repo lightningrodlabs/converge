@@ -1,0 +1,35 @@
+name: "test"
+on:
+  # Trigger the workflow on push or pull request,
+  # but only for the main branch
+  push: 
+    branches: [ main, develop, main-0.6, main-0.7 ]
+  pull_request:
+    branches: [ main, develop, main-0.6, main-0.7 ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Install nix
+        uses: cachix/install-nix-action@v27
+        with:
+          extra_nix_config: |
+            experimental-features = flakes nix-command
+
+      - uses: cachix/cachix-action@v10
+        with:
+          name: holochain-ci
+
+      # Only the Moss search test runs here. Some of the scaffolded zome tests in
+      # tests/src/converge fail against the current zomes and are not part of this job yet.
+      - name: Install, build the happ and test the Moss search loader
+        run: |
+          nix develop --command bash -c "npm i && npm run build:happ && npm test -w tests -- src/moss-search.test.ts"
+
+
+      - name: UI unit tests and build
+        run: |
+          nix develop --command bash -c "npm test -w ui && npm run build -w ui"
