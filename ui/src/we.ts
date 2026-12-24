@@ -1,10 +1,11 @@
 import { asyncDerived, pipe, sliceAndJoin, toPromise } from '@holochain-open-dev/stores';
 import { LazyHoloHashMap } from '@holochain/client';
-import type { AppletHash, AppletServices, AssetInfo, WAL, RecordInfo, WeaveServices } from '@theweave/api';
+import type { AppletHash, AppletServices, AssetInfo, WAL, RecordInfo, WeaveServices, SearchHit, SearchOptions } from '@theweave/api';
 import type { RoleName, ZomeName, AppClient } from '@holochain/client';
 import { getMyDna, hrlWithContextToB64 } from './util';
 import type { Deliberation, Proposal } from './converge/converge/types';
 import { decode } from '@msgpack/msgpack';
+import { loadAndSearch } from './moss-search-load';
 
 const appPort = import.meta.env.VITE_APP_PORT ? import.meta.env.VITE_APP_PORT : 8888
 const adminPort = import.meta.env.VITE_ADMIN_PORT
@@ -145,6 +146,7 @@ c149 108 233 241 268 424 11 55 27 145 37 200 9 55 23 129 30 165 8 36 21 108
 -113 16 -59 0 -111 -3 -114 -7z"/>
 </g>
 </svg>`
+const ICON_SRC = `data:image/svg+xml;utf8,${ICON2}`
 const ICON3 = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M480-520q-68-62-111-104.5T302-698q-24-31-33-54.5t-9-47.5q0-50 35-85t86-35q28 0 54 12.5t45 33.5q19-21 45-33.5t54-12.5q51 0 86 35t35 85q0 24-9 47.5T658-698q-24 31-67 73.5T480-520Zm0-108q72-66 106-107.5t34-64.5q0-17-12-28.5T579-840q-12 0-23.5 7T532-812l-51 59-51-57q-14-16-25.5-23t-23.5-7q-17 0-29 11.5T340-800q0 23 34 64.5T480-628ZM120-80v-122q-18-5-30-19t-14-34L40-640h25q23 0 40.5 16t19.5 39l24 265h171q33 0 56.5 23.5T400-240v40h-40v120h-60v-120H180v120h-60Zm320 0v-320H200q0-33 23.5-56.5T280-480h400q33 0 56.5 23.5T760-400H520v320h-80Zm160 0v-120h-40v-40q0-33 23.5-56.5T640-320h172l24-265q2-23 19-39t40-16h25l-35 385q-2 20-14.5 34T840-202v122h-60v-120H660v120h-60ZM480-628Z"/></svg>
 `
@@ -233,28 +235,20 @@ export const appletServices: AppletServices = {
   },
   search: async (
     appletClient: AppClient,
-      appletHash: AppletHash,
-      weaveServices: WeaveServices,
-      searchFilter: string
+    _appletHash: AppletHash,
+    _weaveServices: WeaveServices,
+    searchFilter: string
   ): Promise<Array<WAL>> => {
-    let hashes: WAL[];
-    let dnaHash = await getMyDna(ROLE_NAME, appletClient)
-    
-    try {
-      const records = await appletClient.callZome({
-        cap_secret: null,
-        role_name: 'converge',
-        zome_name: 'converge',
-        fn_name: 'search_all_deliberations',
-        payload: searchFilter,
-      });
-      hashes = records
-      .map((r) => ({ hrl: [dnaHash, r], context: {} }));
-    } catch (e) {
-      console.log(e)
-    }
-    return hashes
+    const hits = await loadAndSearch(appletClient, searchFilter, { limit: Number.MAX_SAFE_INTEGER, maxMatchesPerHit: 0 }, ICON_SRC);
+    return hits.map((hit) => hit.wal);
   },
+  searchAssets: async (
+    appletClient: AppClient,
+    _appletHash: AppletHash,
+    _weaveServices: WeaveServices,
+    searchFilter: string,
+    options: SearchOptions
+  ): Promise<Array<SearchHit>> => loadAndSearch(appletClient, searchFilter, options, ICON_SRC),
     // attachmentTypes: async (
     //   appletClient: AppAgentClient,
     //   appletHash: AppletHash,

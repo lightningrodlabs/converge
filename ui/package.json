@@ -6,6 +6,7 @@
     "start": "vite --clearScreen false --port 8888",
     "build": "npm run check; vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
     "package": "npm run build && cd dist && bestzip ../dist.zip *"
   },
   "dependencies": {
@@ -14,7 +15,7 @@
     "@holochain-open-dev/stores": "^0.701.0",
     "@holochain-open-dev/utils": "^0.701.0",
     "@holochain/client": "^0.21.1",
-    "@theweave/api": "^0.7.0-rc.1",
+    "@theweave/api": "^0.7.0-rc.10",
     "@material/mwc-button": "^0.27.0",
     "@material/mwc-checkbox": "^0.27.0",
     "@material/mwc-circular-progress": "^0.27.0",
@@ -40,7 +41,8 @@
     "svelte-check": "^2.10.3",
     "tslib": "^2.4.1",
     "typescript": "^5.9.3",
-    "vite": "^4.0.4"
+    "vite": "^4.0.4",
+    "vitest": "^0.28.4"
   },
   "type": "module"
 }

@@ -29,7 +29,7 @@
     "calculate-hashes": "npm run weave -- hash-webhapp 0.5.0 workdir/converge.webhapp"
   },
   "devDependencies": {
-    "@theweave/cli": "^0.16.0-rc.2",
+    "@theweave/cli": "^0.16.0-rc.17",
     "@holochain/hc-spin": "^0.700.1-rc.0",
     "concurrently": "^6.2.1",
     "js-yaml": "^4.1.0",
