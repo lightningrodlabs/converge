@@ -11,6 +11,8 @@ export interface ExpectedHit {
   name?: string;
   /** Texts that must each be the matched text of one of the hit's matches. */
   matches?: string[];
+  /** The DNA hash that this hit's WAL must carry, for a tool whose hits span more than one DNA. The default is the contract's `dnaHash`. */
+  dnaHash?: Hash;
 }
 
 export interface SearchContract {
@@ -69,7 +71,8 @@ export async function expectSearchContract(c: SearchContract): Promise<any[]> {
   const byHash = new Map<string, any>();
   for (const hit of hits) {
     assert.ok(hit.wal?.hrl?.length === 2, 'a hit has no WAL with an hrl');
-    assert.equal(key(hit.wal.hrl[0]), key(c.dnaHash), 'a hit WAL carries the wrong DNA hash');
+    const want = c.expected.find((e) => key(e.hash) === key(hit.wal.hrl[1]));
+    assert.equal(key(hit.wal.hrl[0]), key(want?.dnaHash ?? c.dnaHash), 'a hit WAL carries the wrong DNA hash');
     assert.ok(!byHash.has(key(hit.wal.hrl[1])), 'two hits carry the same WAL hash');
     byHash.set(key(hit.wal.hrl[1]), hit);
   }
